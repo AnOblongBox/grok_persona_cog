@@ -12,9 +12,9 @@ from redbot.core.data_manager import cog_data_path
 
 XAI_CHAT_COMPLETIONS_URL = "https://api.x.ai/v1/chat/completions"
 DEFAULT_MODEL = "grok-3-mini"
-MAX_SCAN_PER_CHANNEL = 2000
-MAX_USER_MESSAGES = 2000
-MAX_EXAMPLE_CHARS = 24000
+MAX_SCAN_PER_CHANNEL = 25000
+MAX_USER_MESSAGES = 25000
+MAX_EXAMPLE_CHARS = 25000
 USER_MENTION_RE = re.compile(r"<@!?\d+>")
 
 
@@ -258,7 +258,7 @@ class GrokPersona(commands.Cog):
         target_user: discord.User,
         channel: Optional[discord.TextChannel] = None,
     ):
-        """Export up to 1000 plain-text lines from @user (all readable channels or one channel)."""
+        """Export up to 25000 plain-text lines from @user (all readable channels or one channel)."""
         guild = ctx.guild
         me = guild.me
         if me is None:
@@ -413,9 +413,18 @@ class GrokPersona(commands.Cog):
         examples_block = "\n".join(f"- {line}" for line in examples) if examples else "(no style file loaded)"
 
         system_prompt = (
-            "Reply naturally in the style of the example messages below. Keep it concise.\n\n"
+            "You MUST use the attached file. Do not ignore it.\n"
+            "The attached file contains real chat messages (one per line).\n"
+            "Generate exactly 1 new message that closely matches the style, tone, capitalization, grammar, sentence structure, length, and attitude of the messages in the attached file.\n"
+            "Rules:\n"
+            "- Base the message on the style of the attached file\n"
+            "- Do not invent a different style\n"
+            "- Match capitalization and grammar from the file\n"
+            "- Keep the same level of roughness\n"
+            "- One message only\n\n"
             f"Examples:\n{examples_block}"
         )
+
 
         try:
             async with message.channel.typing():
