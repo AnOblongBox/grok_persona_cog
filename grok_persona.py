@@ -375,7 +375,7 @@ class GrokPersona(commands.Cog):
         system_prompt = (
             "You MUST use the attached file. Do not ignore it.\n"
             "The attached file contains real chat messages (one per line).\n"
-            "Generate exactly 1 new message that closely matches the style, tone, capitalization, grammar, sentence structure, length, and attitude of the messages in the attached file.\n"
+            "Generate exactly 1 new message that closely matches the style, tone, capitalization, grammar, sentence structure, and attitude of the messages in the attached file.\n"
             "Rules:\n"
             "- Base the message on the style of the attached file\n"
             "- Do not invent a different style\n"
@@ -415,7 +415,7 @@ class GrokPersona(commands.Cog):
         system_prompt = (
             "You MUST use the attached file. Do not ignore it.\n"
             "The attached file contains real chat messages (one per line).\n"
-            "Generate exactly 1 new message that closely matches the style, tone, capitalization, grammar, sentence structure, length, and attitude of the messages in the attached file.\n"
+            "Generate exactly 1 new message that closely matches the style, tone, capitalization, grammar, sentence structure, and attitude of the messages in the attached file.\n"
             "Rules:\n"
             "- Base the message on the style of the attached file\n"
             "- Do not invent a different style\n"
