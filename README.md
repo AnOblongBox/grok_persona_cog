@@ -1,5 +1,7 @@
 This is a bot that was created with Grok initially by a friend, adapted to be a RedBot V3 cog.
 
+You need a grok api key from x.ai to feed your message output into an LLM.
+
 to install, run 
 ```
 [p]repo add AnOblongBox https://github.com/AnOblongBox/grok_persona_cog
