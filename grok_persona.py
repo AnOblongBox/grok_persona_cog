@@ -4,11 +4,14 @@ import os
 import re
 from pathlib import Path
 from typing import Any, Optional
+from dotenv import load_dotenv
 
 import aiohttp
 import discord
 from redbot.core import Config, app_commands, commands
 from redbot.core.data_manager import cog_data_path
+
+load_dotenv()
 
 XAI_CHAT_COMPLETIONS_URL = "https://api.x.ai/v1/chat/completions"
 DEFAULT_MODEL = "grok-3-mini"
@@ -59,10 +62,11 @@ class GrokPersona(commands.Cog):
         return self._session
 
     async def _get_api_key(self) -> str:
-        key = (await self.config.api_key()).strip()
+        key = os.getenv("grok_api_key", "").strip()
         if key:
             return key
-        return os.getenv("XAI_API_KEY", "").strip()
+
+        return (await self.config.api_key()).strip()
 
     @staticmethod
     def _clean_message_text(msg: discord.Message) -> Optional[str]:
